@@ -1,89 +1,119 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Dimensions, FlatList } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  Dimensions,
+  ScrollView,
+} from 'react-native';
 
 const { width } = Dimensions.get('window');
 
-const popularRoutes = [
-  { from: 'DXB', to: 'LHE', fromName: 'Dubai', toName: 'Lahore', time: '1h 30m', price: 180 },
-  { from: 'NYC', to: 'LA', fromName: 'New York', toName: 'Los Angeles', time: '5h 15m', price: 200 },
-  { from: 'LDN', to: 'PAR', fromName: 'London', toName: 'Paris', time: '2h 10m', price: 150 },
+const iconData = [
+  {
+    label: 'Parking Spot',
+    icon: require('../../assets/parking.png'),
+    onPress: (navigation) => navigation.navigate('Parking'),
+  },
+  {
+    label: 'QR ticket',
+    icon: require('../../assets/qr-ticket.png'),
+    onPress: (navigation) => navigation.navigate('Ticket'),  // Updated navigation
+  },
+  { label: 'Waiting Time', icon: require('../../assets/wait.png'), onPress: null },
+  { label: 'Temple Map and guide', icon: require('../../assets/map.png'), onPress: null },
+  { label: 'Arti Schedule', icon: require('../../assets/arti-time.png'), onPress: null },
+  { label: 'Book Prasad', icon: require('../../assets/prasad.png'), onPress: null },
+  { label: 'Donate & Seva', icon: require('../../assets/donation.png'), onPress: null },
+  { label: 'Events Calendar', icon: require('../../assets/arti-time.png'), onPress: null }, // Add your events icon and navigation later
 ];
 
-export default function HomePage({ navigation }) {
-  const [from, setFrom] = useState('');
-  const [to, setTo] = useState('');
-  const [date, setDate] = useState('March 6, 2024');
-  const [passengerCount, setPassengerCount] = useState(1);
-  const [seatClass, setSeatClass] = useState('Economy');
-
-  const renderRoute = ({ item }) => (
-    <View style={styles.routeCard}>
-      <View style={styles.routeInfo}>
-        <View style={styles.cityPair}>
-          <Text style={styles.cityCode}>{item.from}</Text>
-          <Ionicons name="airplane-outline" size={20} color="#555" style={{ marginHorizontal: 8 }} />
-          <Text style={styles.cityCode}>{item.to}</Text>
-        </View>
-        <Text style={styles.routeTime}>{item.time}</Text>
-      </View>
-      <Text style={styles.price}>${item.price}</Text>
-    </View>
-  );
+function ImageCarousel() {
+  const images = [
+    require('../../assets/ambaji.png'),
+    require('../../assets/somnath.jpg'),
+    require('../../assets/dwarka.png'),
+  ];
 
   return (
-    <View style={styles.container}>
-      <View style={styles.searchCard}>
-        <View style={styles.inputRow}>
-          <Ionicons name="airplane" size={20} color="#555" style={{ marginRight: 8 }} />
-          <TextInput
-            style={styles.input}
-            placeholder="From"
-            value={from}
-            onChangeText={setFrom}
-          />
-        </View>
-        <View style={styles.inputRow}>
-          <Ionicons name="airplane-outline" size={20} color="#555" style={{ marginRight: 8 }} />
-          <TextInput
-            style={styles.input}
-            placeholder="To"
-            value={to}
-            onChangeText={setTo}
-          />
-        </View>
-        <View style={styles.inputRow}>
-          <Ionicons name="calendar-outline" size={20} color="#555" style={{ marginRight: 8 }} />
-          <Text style={styles.input}>{date}</Text>
-        </View>
-        <View style={styles.inputRow}>
-          <Ionicons name="person-outline" size={20} color="#555" style={{ marginRight: 8 }} />
-          <Text style={styles.input}>{passengerCount} Passenger(s), {seatClass}</Text>
-        </View>
-
-        <TouchableOpacity
-          style={styles.searchButton}
-          onPress={() => alert('Search triggered')}
-        >
-          <Text style={styles.searchButtonText}>Search</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.popularRoutesHeader}>
-        <Text style={styles.popularRoutesText}>Popular Routes</Text>
-        <TouchableOpacity>
-          <Text style={styles.seeAllText}>See all</Text>
-        </TouchableOpacity>
-      </View>
-
-      <FlatList
-        data={popularRoutes}
+    <View style={carouselStyles.carouselContainer}>
+      <ScrollView
         horizontal
+        pagingEnabled
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => item.from + item.to}
-        renderItem={renderRoute}
-        contentContainerStyle={styles.popularRoutesList}
-      />
+        style={{ flex: 1 }}
+      >
+        {images.map((img, idx) => (
+          <Image
+            key={idx}
+            source={img}
+            style={carouselStyles.carouselImage}
+            resizeMode="cover"
+          />
+        ))}
+      </ScrollView>
+    </View>
+  );
+}
+
+const carouselStyles = StyleSheet.create({
+  carouselContainer: {
+    width: width * 0.85,
+    height: 110,
+    borderRadius: 18,
+    overflow: 'hidden',
+    alignSelf: 'center',
+    marginVertical: 26,
+    backgroundColor: '#eee',
+  },
+  carouselImage: {
+    width: width * 0.85,
+    height: 110,
+    borderRadius: 18,
+  },
+});
+
+export default function HomePage({ navigation }) {
+  return (
+    <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View style={styles.header}>
+          <Image source={require('../../assets/temple-logo.png')} style={styles.logo} />
+          <TouchableOpacity style={styles.sosButton}>
+            <Text style={styles.sosText}>SOS</Text>
+          </TouchableOpacity>
+        </View>
+
+        <Text style={styles.sanskritHeader}>हर हर महादेव</Text>
+
+        <View style={styles.greetingContainer}>
+          <Text style={styles.greetingText}>Hi, Rishi !</Text>
+          <Text style={styles.greetingSub}>Welcome to Somnath Pilgrim Experience</Text>
+        </View>
+
+        <ImageCarousel />
+
+        <View style={styles.iconGrid}>
+          {iconData.map(({ label, icon, onPress }, idx) => (
+            <TouchableOpacity
+              key={idx}
+              style={styles.iconButton}
+              onPress={() => onPress && onPress(navigation)}
+              disabled={!onPress}
+            >
+              <Image source={icon} style={styles.icon} />
+              <Text style={styles.iconLabel}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <View style={styles.footer}>
+          <Text style={styles.footerMain}>ॐ नमः शिवाय</Text>
+          <Text style={styles.footerSub}>Blessings of Lord Shiva be with you</Text>
+        </View>
+      </ScrollView>
     </View>
   );
 }
@@ -91,91 +121,101 @@ export default function HomePage({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
     paddingTop: 36,
+    backgroundColor: '#ffb873',
   },
-  searchCard: {
-    marginHorizontal: 20,
-    marginBottom: 25,
-    padding: 16,
+  scrollContainer: {
+    paddingHorizontal: 20,
+    paddingBottom: 24,
+    backgroundColor: '#ff9433',
+    alignItems: 'center',
+  },
+  header: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingTop: 14,
+    paddingBottom: 12,
+  },
+  logo: {
+    width: 44,
+    height: 44,
+    resizeMode: 'contain',
+  },
+  sosButton: {
+    backgroundColor: '#fff',
     borderRadius: 16,
-    borderColor: '#ddd',
-    borderWidth: 1,
-    backgroundColor: '#fefefe',
-  },
-  inputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomColor: '#dedede',
-    borderBottomWidth: 1,
-    paddingVertical: 14,
-  },
-  input: {
-    flex: 1,
-    fontSize: 16,
-    color: '#333',
-  },
-  searchButton: {
-    marginTop: 20,
-    backgroundColor: '#0071e3',
-    paddingVertical: 14,
-    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  searchButtonText: {
-    color: 'white',
-    fontSize: 18,
+  sosText: {
     fontWeight: '700',
+    fontSize: 14,
+    color: '#e13e00',
   },
-  popularRoutesHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginHorizontal: 20,
-    marginBottom: 8,
-  },
-  popularRoutesText: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#222',
-  },
-  seeAllText: {
-    fontSize: 15,
-    color: '#0071e3',
-  },
-  popularRoutesList: {
-    paddingLeft: 20,
-  },
-  routeCard: {
-    width: width * 0.6,
-    backgroundColor: '#f6f7fb',
-    borderRadius: 20,
-    marginRight: 16,
-    paddingVertical: 18,
-    paddingHorizontal: 16,
-    justifyContent: 'space-between',
-  },
-  routeInfo: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  cityPair: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  cityCode: {
+  sanskritHeader: {
+    fontFamily: 'Samarkan',
     fontSize: 28,
-    fontWeight: '800',
-    color: '#1a1a1a',
+    color: '#601b0b',
+    marginVertical: 8,
+    textAlign: 'center',
   },
-  routeTime: {
-    fontSize: 15,
+  greetingContainer: {
+    width: '100%',
+    marginBottom: 14,
+  },
+  greetingText: {
+    fontWeight: '700',
+    fontSize: 16,
+    marginBottom: 2,
+  },
+  greetingSub: {
+    fontStyle: 'italic',
+    fontSize: 14,
+    color: '#362916',
+  },
+  iconGrid: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginTop: 8,
+  },
+  iconButton: {
+    width: (width - 60) / 4,
+    alignItems: 'center',
+    marginBottom: 26,
+  },
+  icon: {
+    width: 52,
+    height: 52,
+    resizeMode: 'contain',
+    marginBottom: 12,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+  },
+  iconLabel: {
+    fontSize: 11,
     fontWeight: '600',
-    color: '#555',
+    color: '#5b3a00',
+    textAlign: 'center',
   },
-  price: {
-    marginTop: 14,
+  footer: {
+    marginTop: 26,
+    alignItems: 'center',
+  },
+  footerMain: {
+    fontFamily: 'Samarkan',
     fontSize: 20,
+    color: '#531b07',
     fontWeight: 'bold',
-    color: '#2f8d46',
+  },
+  footerSub: {
+    fontSize: 13,
+    fontStyle: 'italic',
+    color: '#531b07',
+    marginTop: 6,
   },
 });

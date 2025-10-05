@@ -1,110 +1,126 @@
 import React from 'react';
-import { View, Image, TouchableOpacity, Text, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, ImageBackground, TouchableOpacity, Image, StyleSheet, Dimensions } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
 export default function LandingPage({ navigation }) {
   return (
-    <View style={styles.container}>
-      {/* Background Layers */}
-      <View style={[styles.bgRect, styles.bgRect1]} />
-      <View style={[styles.bgRect, styles.bgRect2]} />
-      <View style={[styles.bgRect, styles.bgRect3]} />
+    <ImageBackground
+      source={require('../../assets/somnath.jpg')}
+      style={styles.background}
+      resizeMode="cover"
+    >
+      <View style={styles.container}>
+        <Text style={styles.title}>somnath pilgrim{'\n'}experience</Text>
+        <Text style={styles.subtitle}>सोमनाथ मंदिर दर्शन{'\n'}का आपका सहज साथी</Text>
+        
+        <View style={styles.buttonsContainer}>
+          <TouchableOpacity
+            style={[styles.button, styles.getTicketButton]}
+            onPress={() => navigation.navigate('Ticket')}
+          >
+            <Text style={styles.buttonText}>Get Ticket</Text>
+            <Image source={require('../../assets/qr-code.png')} style={styles.icon} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.button, styles.homeButton]}
+            onPress={() => navigation.navigate('Home')}
+          >
+            <Text style={styles.buttonText}>Home/Login</Text>
+            <Image source={require('../../assets/home.png')} style={styles.icon} />
+          </TouchableOpacity>
+        </View>
 
-      {/* Foreground Card */}
-      <View style={styles.foregroundCard}>
-      
-        <View style={styles.buttonColumn}>  {/* renamed from buttonRow */}
-  <TouchableOpacity
-    style={styles.button}
-    onPress={() => navigation.navigate('Ticket')}
-  >
-    <Text style={styles.buttonText}>Get Ticket</Text>
-  </TouchableOpacity>
-  <TouchableOpacity
-    style={[styles.button, { marginTop: 20 }]}  // add marginTop for spacing
-    onPress={() => navigation.navigate('Home')}
-  >
-    <Text style={styles.buttonText}>Home</Text>
-  </TouchableOpacity>
-</View>
+        <Text style={styles.footerMain}>ॐ नमः शिवाय</Text>
+        <Text style={styles.footerSub}>Blessings of Lord Shiva be with you</Text>
       </View>
-    </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+    width,
+    height,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   container: {
     flex: 1,
-    backgroundColor: '#102046',
+    width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 22,
   },
-  bgRect: {
-    position: 'absolute',
-    width: width * 0.85,
-    height: height * 0.6,
-    borderRadius: 38,
+  title: {
+    color: '#be7e19',
+    fontSize: 30,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 4,
+    marginTop: 60,
+    letterSpacing: 1.2,
+    textShadowColor: 'rgba(40,30,0,0.5)',
+    textShadowOffset: {width: 2, height: 2},
+    textShadowRadius: 2,
+    
   },
-  bgRect1: {
-    backgroundColor: '#102046',
-    opacity: 0.99,
-    top: height * 0.2,
-    left: width * 0.05,
-    zIndex: 1,
+  
+  subtitle: {
+    color: 'white',
+    fontSize: 16,
+    lineHeight: 22,
+    textAlign: 'center',
+    marginBottom: 42,
+    fontWeight: '500',
   },
-  bgRect2: {
-    backgroundColor: '#1741ab',
-    opacity: 0.85,
-    top: height * 0.15,
-    left: width * 0.09,
-    zIndex: 2,
-  },
-  bgRect3: {
-    backgroundColor: '#2236a0',
-    opacity: 0.8,
-    top: height * 0.1,
-    left: width * 0.13,
-    zIndex: 3,
-  },
-foregroundCard: {
-  position: 'absolute',
-  width: width * 0.72,
-  height: height * 0.4,
-  backgroundColor: '#fff',
-  borderRadius: 30,
-  top: height * 0.26,
-  left: width * 0.14,
-  alignItems: 'center',
-  justifyContent: 'center',
-  zIndex: 5,
-  elevation: 8,
-  shadowColor: '#333',
-  shadowOpacity: 0.13,
-  shadowOffset: { width: 2, height: 4 },
-  shadowRadius: 10,
-},
-
-buttonColumn: {
-  flexDirection: 'column',
-  alignItems: 'center',
-},
-
-  buttonRow: {
-    flexDirection: 'row',
+  buttonsContainer: {
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: 30,
   },
   button: {
-    backgroundColor: '#14428C',
-    marginHorizontal: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 8,
     paddingVertical: 13,
     paddingHorizontal: 25,
-    borderRadius: 14,
-    alignItems: 'center',
+    marginBottom: 16,
+    width: 210,
+    justifyContent: 'center',
+    elevation: 3,
+  },
+  getTicketButton: {
+    backgroundColor: '#3978f5',
+  },
+  homeButton: {
+    backgroundColor: '#f1994b',
   },
   buttonText: {
     color: 'white',
     fontWeight: '600',
     fontSize: 18,
-    letterSpacing: 1,
+    marginRight: 12,
+  },
+  icon: {
+    width: 22,
+    height: 22,
+    resizeMode: 'contain',
+  },
+  footerMain: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 22,
+    textAlign: 'center',
+    marginTop: 34,
+  },
+  footerSub: {
+    color: 'white',
+    fontSize: 13,
+    fontStyle: 'italic',
+    marginTop: 4,
+    textAlign: 'center',
   },
 });
+

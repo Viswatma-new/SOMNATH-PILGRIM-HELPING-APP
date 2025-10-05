@@ -11,6 +11,7 @@
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
+      
     },
     "ios": {
       "supportsTablet": true
@@ -20,7 +21,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "somnath.draft.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -29,6 +31,9 @@
       "eas": {
         "projectId": "7af33ccc-f7d4-4c20-9c66-515f94d1c7b5"
       }
-    }
+    },
+    "plugins": [
+      "expo-font"
+    ]
   }
 }
