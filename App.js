@@ -20,6 +20,8 @@ export default function App() {
       >
         <Stack.Screen name="Landing" component={LandingPage} />
         <Stack.Screen name="Ticket" component={TicketDetails} />
+        
+     
         <Stack.Screen name="Home" component={HomePage} />
         <Stack.Screen name="Reservation" component={ReservationScreen} />
          <Stack.Screen name="Parking" component={ParkingScreen} options={{ title: 'Parking' }} />

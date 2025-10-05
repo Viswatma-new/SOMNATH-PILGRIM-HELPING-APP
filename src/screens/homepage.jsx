@@ -20,7 +20,7 @@ const iconData = [
   {
     label: 'QR ticket',
     icon: require('../../assets/qr-ticket.png'),
-    onPress: (navigation) => navigation.navigate('Ticket'),  // Updated navigation
+    onPress: (navigation) => navigation.navigate('Ticket2'),  // Updated navigation
   },
   { label: 'Waiting Time', icon: require('../../assets/wait.png'), onPress: null },
   { label: 'Temple Map and guide', icon: require('../../assets/map.png'), onPress: null },

@@ -32,7 +32,7 @@ export default function LandingPage({ navigation }) {
         </View>
 
         <Text style={styles.footerMain}>ॐ नमः शिवाय</Text>
-        <Text style={styles.footerSub}>Blessings of Lord Shiva be with you</Text>
+        <Text style={styles.footerSub}>Blessgs of Lord Shiva be with you</Text>
       </View>
     </ImageBackground>
   );

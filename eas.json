@@ -8,12 +8,13 @@
       "distribution": "internal",
       "ios": {
         "resourceClass": "m1-medium"
+        
       }
     },
     "preview": {
-      "distribution": "internal",
-      "ios": {
-        "resourceClass": "m1-medium"
+     "distribution": "internal",
+      "android": {
+        "buildType": "apk"
       }
     },
     "production": {
