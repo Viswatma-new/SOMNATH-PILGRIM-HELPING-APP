@@ -7,6 +7,7 @@ import TicketDetails from './src/screens/ticketdetails.jsx';
 import ReservationScreen from './src/screens/reservationscreen.jsx';
 import ParkingScreen from './src/screens/parkingslot.jsx';
 import TicketScreen from './src/screens/ticketscreen.jsx';
+import MyTicket from './src/screens/myticket.jsx';
 
 const Stack = createNativeStackNavigator();
 
@@ -30,6 +31,11 @@ export default function App() {
           name="Ticket2"
           component={TicketScreen}
           options={{ title: 'Your Ticket' }}
+
+        /><Stack.Screen 
+        name = "MyTicket"
+        component={MyTicket}
+        options={{ title: 'My Ticket' }}
         />
       </Stack.Navigator>
       

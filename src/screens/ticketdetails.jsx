@@ -1,159 +1,90 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Dimensions, ScrollView } from 'react-native'; // Picker deprecated, use @react-native-picker/picker
-import { Picker } from '@react-native-picker/picker';
+import React, { useRef, useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ScrollView } from "react-native";
+import QRCode from "react-native-qrcode-svg";
+import RNFS from "react-native-fs";
+import DropDownPicker from "react-native-dropdown-picker";
 
-
-const { width } = Dimensions.get('window');
-
-const timeSlots = [
-  '06:30 AM - 07:30 AM',
-  '07:30 AM - 08:30 AM',
-  '08:30 AM - 09:30 AM',
-  '09:30 AM - 10:30 AM',
-  '10:30 AM - 11:30 AM',
-  '11:30 AM - 12:30 PM',
-  '12:30 PM - 01:30 PM',
-  '01:30 PM - 02:30 PM',
-  '02:30 PM - 03:30 PM',
-  '03:30 PM - 04:30 PM',
-  '04:30 PM - 05:30 PM',
-  '05:30 PM - 06:30 PM',
-  '06:30 PM - 07:30 PM',
-  '07:30 PM - 08:30 PM',
-  '08:30 PM - 09:30 PM',
+const slotTimes = [
+  "06:30-07:30", "07:30-08:30", "08:30-09:30", "09:30-10:30", "10:30-11:30",
+  "11:30-12:30", "12:30-13:30", "13:30-14:30", "14:30-15:30", "15:30-16:30",
+  "16:30-17:30", "17:30-18:30", "18:30-19:30", "19:30-20:30", "20:30-21:30"
+];
+const temples = [
+  "Shree Somnath Temple",
+  "Ambaji Temple",
+  "Dwarka"
 ];
 
 export default function TicketDetails({ navigation }) {
-  const [name, setName] = useState('');
-  const [age, setAge] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
-  const [selectedSlot, setSelectedSlot] = useState(timeSlots[0]);
+  const [info, setInfo] = useState({ name: "", phone: "", email: "", age: "", time: "", temple: "" });
+  const [slotOpen, setSlotOpen] = useState(false);
+  const [templeOpen, setTempleOpen] = useState(false);
+  const [slotValue, setSlotValue] = useState(null);
+  const [templeValue, setTempleValue] = useState(null);
 
-  const handleGetTicket = () => {
-    if (!name || !age || !phone || !email || !selectedSlot) {
-      alert('Please fill all fields and select a time slot');
+  const qrRef = useRef();
+
+  const onGenerateAndSave = async () => {
+    if (!info.name || !info.phone || !info.email || !info.age || !templeValue || !slotValue) {
+      Alert.alert("Fill all fields");
       return;
     }
-    navigation.navigate('Reservation', { name, age, phone, email, selectedSlot });
+    const ticketData = { ...info, temple: templeValue, time: slotValue };
+    const qrValue = JSON.stringify(ticketData);
+    qrRef.current.toDataURL(async data => {
+      const imgPath = `${RNFS.DocumentDirectoryPath}/ticket_qr.png`;
+      const dataPath = `${RNFS.DocumentDirectoryPath}/ticket_data.json`;
+      await RNFS.writeFile(imgPath, data, "base64");
+      await RNFS.writeFile(dataPath, qrValue, "utf8");
+      navigation.navigate("TicketDetails", { imgPath, dataPath });
+    });
   };
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.card}>
-        <Text style={styles.title}>Enter Details</Text>
+      <Text style={styles.title}>Create New Ticket</Text>
+      <TextInput style={styles.input} placeholder="Name" value={info.name} onChangeText={val => setInfo({ ...info, name: val })} />
+      <TextInput style={styles.input} placeholder="Phone" value={info.phone} onChangeText={val => setInfo({ ...info, phone: val })} keyboardType="phone-pad" />
+      <TextInput style={styles.input} placeholder="Email" value={info.email} onChangeText={val => setInfo({ ...info, email: val })} keyboardType="email-address" />
+      <TextInput style={styles.input} placeholder="Age" value={info.age} onChangeText={val => setInfo({ ...info, age: val })} keyboardType="numeric" />
 
-        <TextInput
-          style={styles.input}
-          placeholder="Name"
-          value={name}
-          onChangeText={setName}
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Age"
-          keyboardType="number-pad"
-          value={age}
-          onChangeText={setAge}
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Phone Number"
-          keyboardType="phone-pad"
-          value={phone}
-          onChangeText={setPhone}
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Email"
-          keyboardType="email-address"
-          value={email}
-          onChangeText={setEmail}
-        />
+      <DropDownPicker
+        open={templeOpen}
+        value={templeValue}
+        items={temples.map(label => ({ label, value: label }))}
+        setOpen={setTempleOpen}
+        setValue={setTempleValue}
+        style={styles.dropdown}
+        placeholder="Which temple?"
+        containerStyle={{ marginBottom: 14 }}
+      />
 
-        <Text style={{ marginTop: 10, fontWeight: 'bold' }}>Select Time Slot</Text>
-        <View style={styles.pickerContainer}>
-          <Picker
-            selectedValue={selectedSlot}
-            onValueChange={(itemValue) => setSelectedSlot(itemValue)}
-            style={styles.picker}
-          >
-            {timeSlots.map((slot) => (
-              <Picker.Item key={slot} label={slot} value={slot} />
-            ))}
-          </Picker>
-        </View>
+      <DropDownPicker
+        open={slotOpen}
+        value={slotValue}
+        items={slotTimes.map(label => ({ label, value: label }))}
+        setOpen={setSlotOpen}
+        setValue={setSlotValue}
+        style={styles.dropdown}
+        placeholder="Select time slot"
+        containerStyle={{ marginBottom: 18 }}
+      />
 
-        <TouchableOpacity style={styles.button} onPress={handleGetTicket}>
-          <Text style={styles.buttonText}>Get Ticket</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={[styles.button, { marginTop: 10, backgroundColor: '#777' }]} onPress={() => navigation.goBack()}>
-          <Text style={styles.buttonText}>Cancel</Text>
-        </TouchableOpacity>
+      <View style={{ marginVertical: 20 }}>
+        <QRCode value={JSON.stringify({ ...info, temple: templeValue, time: slotValue })} size={140} getRef={qrRef} />
       </View>
+      <TouchableOpacity style={styles.button} onPress={onGenerateAndSave}>
+        <Text style={styles.buttonTxt}>Generate & Save Ticket</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    backgroundColor: '#f5f6fa',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 20,
-  },
-  card: {
-    width: width * 0.9,
-    backgroundColor: '#fff',
-    borderRadius: 26,
-    padding: 25,
-    elevation: 10,
-    shadowColor: '#c2c2c2',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.11,
-    shadowRadius: 6,
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: '700',
-    marginBottom: 22,
-    color: '#1e2227',
-  },
-  input: {
-    width: '100%',
-    borderWidth: 1,
-    borderColor: '#d3d7e2',
-    borderRadius: 10,
-    padding: 14,
-    marginBottom: 12,
-    fontSize: 17,
-    backgroundColor: '#fafbfc',
-  },
-  pickerContainer: {
-    width: '100%',
-    borderWidth: 1,
-    borderColor: '#d3d7e2',
-    borderRadius: 10,
-    marginTop: 6,
-  },
-  picker: {
-    height: 50,
-    width: '100%',
-  },
-  button: {
-    marginTop: 20,
-    width: '100%',
-    backgroundColor: '#3335ae',
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: 'white',
-    fontWeight: '700',
-    fontSize: 18,
-  },
+  container: { padding: 18, backgroundColor: "#fff", flexGrow: 1 },
+  title: { fontSize: 22, fontWeight: "700", marginBottom: 16, textAlign: "center" },
+  input: { borderWidth: 1, borderColor: "#aaa", borderRadius: 7, padding: 12, marginBottom: 11 },
+  dropdown: { borderColor: "#aaa" },
+  button: { backgroundColor: "#725cf6", borderRadius: 7, padding: 15, alignItems: "center", marginTop: 10 },
+  buttonTxt: { color: "#fff", fontWeight: "bold" }
 });

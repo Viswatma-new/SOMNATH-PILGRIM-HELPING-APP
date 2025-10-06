@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "yatrasetu.pilgrim.app",
-    "slug": "somnath",
+    "slug": "yatra-setu",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,10 +11,9 @@
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff",
-       "android": {
-     "package_name": "yatrasetu.pilgrim.app"
-    }
-      
+      "android": {
+        "package_name": "yatrasetu.pilgrim.app"
+      }
     },
     "ios": {
       "supportsTablet": true
@@ -32,11 +31,12 @@
     },
     "extra": {
       "eas": {
-        "projectId": "7af33ccc-f7d4-4c20-9c66-515f94d1c7b5"
+        "projectId": "5d2c1f47-4d20-4aa0-809c-c2512d3d6d15"
       }
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "owner": "preganant"
   }
 }

@@ -108,7 +108,7 @@ export default function TicketScreen({ navigation }) {
 
         <TouchableOpacity
           style={styles.myTicketsBtn}
-          onPress={() => navigation.navigate('MyTickets')} // Navigate to your MyTickets screen
+          onPress={() => navigation.navigate('MyTicket')} // Navigate to your MyTickets screen
         >
           <Text style={styles.myTicketsText}>My Tickets</Text>
         </TouchableOpacity>
