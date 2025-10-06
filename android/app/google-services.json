@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "184597380015",
+    "project_id": "yatrasetu-3eebc",
+    "storage_bucket": "yatrasetu-3eebc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:184597380015:android:11e4f3816f65e3a1f78d5a",
+        "android_client_info": {
+          "package_name": "yatrasetu.pilgrim.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWvxf54rVJ40hmx3pel0v72A6VyTHQAT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
